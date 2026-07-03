@@ -1,0 +1,202 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'A curated, teardown-annotated prompt library for Customer Success and onboarding teams. Every prompt ships with a template, a worked example, a good-vs-bad teardown, guardrails, and model notes.',
+} = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/archivo-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <header class="masthead no-print">
+      <div class="wrap masthead__row">
+        <a href="/" class="brand" aria-label="CS Prompt Field Kit home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 3h11l5 5v13H4z" />
+              <path d="M15 3v5h5" />
+              <path d="M8 12.5h8M8 16h5" />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Field Kit</span>
+            <span class="brand__sub label">CS / Onboarding Prompts</span>
+          </span>
+        </a>
+        <nav class="masthead__nav label" aria-label="Primary">
+          <a href="/">Cards</a>
+          <a href="/rollout">Roll it out</a>
+        </nav>
+      </div>
+      <div class="masthead__rule" aria-hidden="true"></div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer no-print">
+      <div class="wrap footer__row">
+        <p class="label">
+          Field Kit, a Get Smart AI publication. Authored by Ryan.
+        </p>
+        <p class="label footer__meta">
+          Rev {year}.1 &middot; Static build &middot; No account, no tracking
+        </p>
+      </div>
+    </footer>
+
+    <style>
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        z-index: 100;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 0.6rem 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+      }
+      .skip-link:focus {
+        left: 0.5rem;
+        top: 0.5rem;
+      }
+
+      .masthead {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        backdrop-filter: saturate(1.1) blur(8px);
+      }
+      @supports not (backdrop-filter: blur(1px)) {
+        .masthead {
+          background: var(--paper);
+        }
+      }
+      .masthead__row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding-block: 0.85rem;
+      }
+      .masthead__rule {
+        height: 2px;
+        background:
+          repeating-linear-gradient(
+            90deg,
+            var(--ink) 0 14px,
+            transparent 14px 20px
+          );
+        opacity: 0.32;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      .brand__mark {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border: 1.5px solid var(--ink);
+        border-radius: var(--radius);
+        color: var(--signal);
+        background: var(--paper-2);
+      }
+      .brand__text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1;
+      }
+      .brand__name {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.05rem;
+        letter-spacing: -0.01em;
+      }
+      .brand__sub {
+        margin-top: 3px;
+        font-size: 0.62rem;
+      }
+
+      .masthead__nav {
+        display: flex;
+        gap: 1.25rem;
+      }
+      .masthead__nav a {
+        text-decoration: none;
+        padding-bottom: 3px;
+        border-bottom: 2px solid transparent;
+        transition: border-color var(--dur-fast) var(--ease-out),
+          color var(--dur-fast) var(--ease-out);
+        color: var(--ink-2);
+      }
+      .masthead__nav a:hover {
+        color: var(--ink);
+        border-color: var(--signal);
+      }
+      @media (max-width: 560px) {
+        .brand__sub {
+          display: none;
+        }
+        .masthead__nav {
+          gap: 0.9rem;
+        }
+      }
+
+      .footer {
+        margin-top: 5rem;
+        border-top: 1px solid var(--hair);
+        background: var(--paper-2);
+      }
+      .footer__row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-block: 1.6rem;
+      }
+      .footer__meta {
+        color: var(--ink-3);
+      }
+    </style>
+  </body>
+</html>

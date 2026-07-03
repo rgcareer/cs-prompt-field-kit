@@ -1,0 +1,298 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Five-rung adoption ladder (lite). The full version is the T2 adoption playbook;
+// this page is the actionable cut a CSM can start today.
+const rungs = [
+  {
+    n: '01',
+    title: 'Pick three, not thirty',
+    do: `Choose the three cards that map to your team's most frequent, highest-stakes job this quarter. If renewals are the pressure, start with the Renewal Risk Brief, the At-Risk Save Play, and the Health Check Summary.`,
+    trap: `Dropping the whole library in a channel and hoping. A kit nobody was pointed at is a bookmark, not a habit.`,
+  },
+  {
+    n: '02',
+    title: 'Run them yourself first',
+    do: `Use your three on real, live accounts for a week before you tell anyone else to. You will find the rough edges yourself, and you will have a real story instead of a pitch.`,
+    trap: `Recommending prompts you have not pressure-tested. The first colleague who gets a mediocre output stops trusting the whole kit.`,
+  },
+  {
+    n: '03',
+    title: 'Attach it to a ritual, not a memo',
+    do: `Bolt one card onto a meeting your team already runs. The QBR Prep Pack rides QBR prep; the Renewal Risk Brief rides the forecast call. The habit already exists, you are just handing it a better tool.`,
+    trap: `A one-time "here is a link" in Slack. It scrolls away by Thursday and the kit dies quietly.`,
+  },
+  {
+    n: '04',
+    title: 'Measure the before and after',
+    do: `Pick one concrete thing to watch: time to draft a renewal brief, the share of briefs that actually name a risk, missed renewals per quarter. A baseline turns adoption into evidence.`,
+    trap: `Declaring success on vibes. With no before number, you cannot defend the time the team spent, and the next reorg cuts it.`,
+  },
+  {
+    n: '05',
+    title: 'Expand by demand, not decree',
+    do: `Add cards when someone asks "is there one for X." Let the people who got value recruit the next person. Pull beats push for tools, exactly like it does for expansion.`,
+    trap: `Mandating the full kit top-down. A tool people were ordered to use gets the same energy as a compliance training.`,
+  },
+];
+---
+
+<Layout
+  title="Roll it out: a five-rung adoption ladder for CS teams"
+  description="How to get your Customer Success team to actually use the prompt kit: a five-rung adoption ladder, no 40-page enablement deck required."
+>
+  <article class="rollout">
+    <div class="wrap">
+      <a href="/" class="back mono no-print">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M10 3L5 8l5 5" />
+        </svg>
+        All prompts
+      </a>
+
+      <header class="rollout__head">
+        <p class="rollout__kicker label">Adoption ladder</p>
+        <h1 class="rollout__title">
+          Don't just collect prompts.<br />Roll them out.
+        </h1>
+        <p class="rollout__lede">
+          A good prompt library dies the same way most enablement does: shared
+          once, used never. Five rungs get a Customer Success team from a link in
+          Slack to a habit that sticks, without a 40-page deck nobody reads.
+        </p>
+      </header>
+
+      <ol class="ladder">
+        {
+          rungs.map((r) => (
+            <li class="rung">
+              <div class="rung__rail" aria-hidden="true">
+                <span class="rung__n mono">{r.n}</span>
+              </div>
+              <div class="rung__body">
+                <h2 class="rung__title">{r.title}</h2>
+                <p class="rung__do">{r.do}</p>
+                <p class="rung__trap">
+                  <span class="rung__trap-label mono">The trap</span>
+                  {r.trap}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <aside class="playbook">
+        <div class="playbook__body">
+          <p class="label playbook__eyebrow">The full version</p>
+          <h2 class="playbook__title">This is the lite cut.</h2>
+          <p class="playbook__lede">
+            The complete version is a longer adoption playbook: an Opportunity Map
+            for spotting where AI actually earns its place, a champions network, a
+            30/60/90, and the stakeholder-comms kit that turns a tool into a team
+            norm. The five rungs above are enough to start this week.
+          </p>
+        </div>
+        <a href="/" class="playbook__cta">
+          Start with three cards
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </aside>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .rollout {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--ink-3);
+    text-decoration: none;
+    padding: 0.3rem 0;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .back:hover {
+    color: var(--signal-ink);
+  }
+
+  .rollout__head {
+    max-width: 62ch;
+    margin-top: 1.2rem;
+  }
+  .rollout__kicker {
+    color: var(--signal);
+  }
+  .rollout__title {
+    margin-top: 0.7rem;
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+  .rollout__lede {
+    margin-top: 1.1rem;
+    font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+    color: var(--ink-2);
+    max-width: 58ch;
+  }
+
+  /* ---- the ladder ---- */
+  .ladder {
+    list-style: none;
+    padding: 0;
+    margin-top: clamp(2.2rem, 5vw, 3.4rem);
+  }
+  .rung {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: clamp(1rem, 3vw, 1.8rem);
+    padding-bottom: 2.2rem;
+  }
+  .rung:last-child {
+    padding-bottom: 0;
+  }
+  /* the vertical rail with the rung number = the "ladder" spine */
+  .rung__rail {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .rung__rail::before {
+    content: '';
+    position: absolute;
+    top: 2.6rem;
+    bottom: -2.2rem;
+    width: 2px;
+    background: repeating-linear-gradient(
+      var(--hair-strong) 0 6px,
+      transparent 6px 12px
+    );
+  }
+  .rung:last-child .rung__rail::before {
+    display: none;
+  }
+  .rung__n {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    color: var(--signal);
+    font-size: 0.95rem;
+    font-weight: 700;
+    z-index: 1;
+  }
+  .rung__body {
+    padding-top: 0.35rem;
+  }
+  .rung__title {
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    letter-spacing: -0.02em;
+  }
+  .rung__do {
+    margin-top: 0.6rem;
+    color: var(--ink-2);
+    max-width: 64ch;
+  }
+  .rung__trap {
+    margin-top: 0.9rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--bad-wash);
+    border-radius: var(--radius);
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    max-width: 64ch;
+  }
+  .rung__trap-label {
+    display: inline-block;
+    margin-right: 0.5rem;
+    font-size: 0.62rem;
+    color: var(--bad);
+    letter-spacing: 0.08em;
+  }
+
+  /* ---- full-playbook panel ---- */
+  .playbook {
+    margin-top: clamp(2.4rem, 5vw, 3.6rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius);
+  }
+  .playbook__body {
+    max-width: 62ch;
+  }
+  .playbook__eyebrow {
+    color: var(--signal);
+  }
+  .playbook__title {
+    margin-top: 0.4rem;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+  }
+  .playbook__lede {
+    margin-top: 0.6rem;
+    color: color-mix(in srgb, var(--paper) 80%, transparent);
+    font-size: 0.98rem;
+  }
+  .playbook__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    padding: 0.75rem 1.2rem;
+    border: 1.5px solid var(--signal);
+    border-radius: var(--radius);
+    background: var(--signal);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition:
+      transform var(--dur) var(--ease-out),
+      background var(--dur) var(--ease-out);
+  }
+  .playbook__cta svg {
+    transition: transform var(--dur) var(--ease-out);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .playbook__cta:hover {
+      transform: translateY(-2px);
+    }
+    .playbook__cta:hover svg {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .rung {
+      grid-template-columns: 40px 1fr;
+      gap: 0.9rem;
+    }
+    .rung__n {
+      width: 38px;
+      height: 38px;
+      font-size: 0.82rem;
+    }
+    .rung__rail::before {
+      top: 2.2rem;
+    }
+    .playbook {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

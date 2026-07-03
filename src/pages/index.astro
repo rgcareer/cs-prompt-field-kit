@@ -1,0 +1,589 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { JTBD_LABELS, STAGE_LABELS, STAGE_ORDER } from '../lib/taxonomy';
+
+const cards = (await getCollection('cards')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+// Build the stage filter set in lifecycle order, only for stages in use.
+const stagesInUse = STAGE_ORDER.filter((s) =>
+  cards.some((c) => c.data.lifecycleStage === s)
+);
+
+const totalCards = cards.length;
+---
+
+<Layout title="CS Prompt Field Kit: teardown-annotated prompts for Customer Success">
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero__kicker mono">
+        <span class="hero__spec">Field Kit</span>
+        <span aria-hidden="true">/</span>
+        <span>{totalCards} prompts</span>
+        <span aria-hidden="true">/</span>
+        <span>Customer Success + onboarding</span>
+      </p>
+      <h1 class="hero__title">
+        Prompts for CS teams,<br />
+        with the <span class="hero__em">teardown</span> attached.
+      </h1>
+      <p class="hero__lede">
+        Most prompt libraries hand you a template and wish you luck. Every card
+        here ships with a worked example, a good-versus-bad output teardown, the
+        cases where you should <em>not</em> use it, and the model settings that
+        make it behave. Built for renewals, QBRs, escalations, and onboarding.
+      </p>
+      <div class="hero__meta">
+        <span class="chit"><b>5</b> parts per card</span>
+        <span class="chit"><b>Copy</b> and use</span>
+        <span class="chit"><b>No</b> account, no tracking</span>
+      </div>
+    </div>
+    <div class="hero__rule" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===================== CONTROLS ===================== -->
+  <section class="controls no-print" aria-label="Filter and search prompts">
+    <div class="wrap controls__inner">
+      <div class="search">
+        <svg class="search__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.2-3.2" />
+        </svg>
+        <input
+          id="search"
+          type="search"
+          placeholder="Search prompts (e.g. renewal, escalation, churn)"
+          autocomplete="off"
+          aria-label="Search prompts"
+        />
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter by lifecycle stage">
+        <button class="chip is-active" data-stage="all" aria-pressed="true">
+          All stages
+        </button>
+        {
+          stagesInUse.map((stage) => (
+            <button class="chip" data-stage={stage} aria-pressed="false">
+              {STAGE_LABELS[stage]}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+    <p class="wrap results-count label" id="results-count" aria-live="polite">
+      {totalCards} prompts
+    </p>
+  </section>
+
+  <!-- ===================== GRID ===================== -->
+  <section class="wrap" aria-label="Prompt cards">
+    <ul class="grid" id="grid">
+      {
+        cards.map((card, i) => (
+          <li
+            class="cardwrap"
+            data-stage={card.data.lifecycleStage}
+            data-jtbd={card.data.jobToBeDone}
+            data-search={`${card.data.title} ${card.data.summary} ${card.data.tags.join(' ')} ${card.data.jobToBeDone}`.toLowerCase()}
+            style={`--i:${i}`}
+          >
+            <a class="card" href={`/cards/${card.data.slug}`}>
+              <div class="card__top">
+                <span class="card__stage label" data-s={card.data.lifecycleStage}>
+                  {STAGE_LABELS[card.data.lifecycleStage]}
+                </span>
+                <span class="card__jtbd mono">
+                  {JTBD_LABELS[card.data.jobToBeDone]}
+                </span>
+              </div>
+              <h2 class="card__title">{card.data.title}</h2>
+              <p class="card__summary">{card.data.summary}</p>
+              <div class="card__foot">
+                <span class="card__parts label">
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M3 4h10M3 8h10M3 12h6" />
+                  </svg>
+                  5 parts
+                </span>
+                <span class="card__go" aria-hidden="true">
+                  Open
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M6 3l5 5-5 5" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="empty" id="empty" hidden>
+      No prompts match that filter. <button id="clear" class="linkbtn">Clear filters</button>
+    </p>
+  </section>
+
+  <!-- ===================== ROLLOUT NUDGE ===================== -->
+  <section class="wrap no-print">
+    <a href="/rollout" class="rollout-nudge">
+      <div>
+        <p class="label">Next step</p>
+        <h2>Don't just collect prompts. Roll them out.</h2>
+        <p class="rollout-nudge__lede">
+          A five-rung adoption ladder for getting your CS team to actually use
+          these, without a 40-page enablement deck nobody reads.
+        </p>
+      </div>
+      <span class="rollout-nudge__arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </span>
+    </a>
+  </section>
+</Layout>
+
+<style>
+  /* ---- hero ---- */
+  .hero {
+    padding-top: clamp(2.5rem, 7vw, 5.5rem);
+  }
+  .hero__kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+    margin-bottom: 1.4rem;
+  }
+  .hero__spec {
+    color: var(--signal);
+    font-weight: 700;
+  }
+  .hero__title {
+    font-size: clamp(2.3rem, 6.5vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 15ch;
+  }
+  .hero__em {
+    color: var(--signal);
+    position: relative;
+    white-space: nowrap;
+  }
+  .hero__em::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.06em;
+    height: 0.12em;
+    background: var(--signal);
+    opacity: 0.28;
+  }
+  .hero__lede {
+    margin-top: 1.6rem;
+    max-width: 60ch;
+    font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+    color: var(--ink-2);
+  }
+  .hero__lede em {
+    font-style: italic;
+    color: var(--ink);
+  }
+  .hero__meta {
+    margin-top: 1.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .chit {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--hair-strong);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    color: var(--ink-2);
+  }
+  .chit b {
+    color: var(--ink);
+  }
+  .hero__rule {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    height: 1px;
+    background: var(--hair);
+  }
+
+  /* ---- controls ---- */
+  .controls {
+    position: sticky;
+    top: 58px;
+    z-index: 30;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+    padding-block: 1rem 0.4rem;
+    border-bottom: 1px solid var(--hair);
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .controls {
+      background: var(--paper);
+    }
+  }
+  .controls__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+  .search {
+    position: relative;
+    flex: 1 1 320px;
+    min-width: 240px;
+  }
+  .search__icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+  #search {
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    padding: 0.7rem 0.9rem 0.7rem 2.6rem;
+    border: 1.5px solid var(--hair-strong);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    color: var(--ink);
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  #search::placeholder {
+    color: var(--ink-3);
+  }
+  #search:focus {
+    outline: none;
+    border-color: var(--signal);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    padding: 0.5rem 0.8rem;
+    border: 1.5px solid var(--hair-strong);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink-2);
+    transition:
+      background var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+  .chip:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .chip.is-active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .results-count {
+    padding-top: 0.7rem;
+    color: var(--ink-3);
+  }
+
+  /* ---- grid ---- */
+  .grid {
+    list-style: none;
+    padding: 1.4rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .cardwrap {
+    /* reveal default is VISIBLE; JS enhances, never gates content */
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cardwrap.reveal {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .cardwrap.reveal.in {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.5s var(--ease-out),
+        transform 0.5s var(--ease-out);
+      transition-delay: calc(var(--i) * 45ms);
+    }
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    background: var(--paper-2);
+    border: 1.5px solid var(--hair-strong);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.15rem 1rem;
+    position: relative;
+    transition:
+      transform var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+  /* signal tab on the corner — the "field manual" index tab */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -1.5px;
+    left: 1.2rem;
+    width: 34px;
+    height: 4px;
+    background: var(--signal);
+    border-radius: 0 0 2px 2px;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-out);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card:hover {
+      transform: translateY(-4px);
+    }
+  }
+  .card:hover,
+  .card:focus-visible {
+    border-color: var(--ink);
+    box-shadow: 6px 6px 0 var(--paper-3);
+  }
+  .card:hover::before,
+  .card:focus-visible::before {
+    opacity: 1;
+  }
+  .card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+  .card__stage {
+    padding: 0.22rem 0.5rem;
+    border-radius: 2px;
+    background: var(--paper-3);
+    color: var(--ink-2);
+    font-size: 0.62rem;
+  }
+  .card__stage[data-s='rescue'] {
+    background: var(--bad-wash);
+    color: var(--bad);
+  }
+  .card__stage[data-s='renew'] {
+    background: var(--signal-wash);
+    color: var(--signal-ink);
+  }
+  .card__jtbd {
+    font-size: 0.68rem;
+    color: var(--ink-3);
+  }
+  .card__title {
+    font-size: 1.28rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .card__summary {
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    flex: 1;
+  }
+  .card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.1rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--hair-strong);
+  }
+  .card__parts {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ink-3);
+  }
+  .card__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--signal-ink);
+  }
+  .card__go svg {
+    transition: transform var(--dur) var(--ease-out);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card:hover .card__go svg {
+      transform: translateX(3px);
+    }
+  }
+
+  .empty {
+    padding: 3rem 0;
+    text-align: center;
+    color: var(--ink-2);
+  }
+  .linkbtn {
+    background: none;
+    border: none;
+    color: var(--signal-ink);
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  /* ---- rollout nudge ---- */
+  .rollout-nudge {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rollout-nudge:hover {
+      transform: translateY(-3px);
+    }
+  }
+  .rollout-nudge .label {
+    color: var(--signal);
+  }
+  .rollout-nudge h2 {
+    margin-top: 0.4rem;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+  }
+  .rollout-nudge__lede {
+    margin-top: 0.5rem;
+    max-width: 54ch;
+    color: color-mix(in srgb, var(--paper) 78%, transparent);
+    font-size: 0.95rem;
+  }
+  .rollout-nudge__arrow {
+    flex-shrink: 0;
+    color: var(--signal);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rollout-nudge:hover .rollout-nudge__arrow {
+      transform: translateX(5px);
+    }
+  }
+  @media (max-width: 560px) {
+    .rollout-nudge {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<script>
+  // --- Filter + search (progressive: grid works with JS off) ---
+  const grid = document.getElementById('grid');
+  const search = document.getElementById('search') as HTMLInputElement | null;
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  const countEl = document.getElementById('results-count');
+  const emptyEl = document.getElementById('empty');
+  const clearBtn = document.getElementById('clear');
+  const items = Array.from(document.querySelectorAll<HTMLLIElement>('.cardwrap'));
+
+  let activeStage = 'all';
+  let query = '';
+
+  function apply() {
+    let shown = 0;
+    const q = query.trim().toLowerCase();
+    for (const el of items) {
+      const stageOk = activeStage === 'all' || el.dataset.stage === activeStage;
+      const searchOk = q === '' || (el.dataset.search || '').includes(q);
+      const visible = stageOk && searchOk;
+      el.hidden = !visible;
+      if (visible) shown++;
+    }
+    if (countEl) {
+      countEl.textContent = `${shown} prompt${shown === 1 ? '' : 's'}`;
+    }
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => {
+        c.classList.remove('is-active');
+        c.setAttribute('aria-pressed', 'false');
+      });
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-pressed', 'true');
+      activeStage = chip.dataset.stage || 'all';
+      apply();
+    });
+  });
+
+  search?.addEventListener('input', () => {
+    query = search.value;
+    apply();
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    activeStage = 'all';
+    query = '';
+    if (search) search.value = '';
+    chips.forEach((c, i) => {
+      c.classList.toggle('is-active', i === 0);
+      c.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    });
+    apply();
+  });
+
+  // --- Staggered reveal on load (enhancement only; content is visible by default) ---
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window && grid) {
+    items.forEach((el) => el.classList.add('reveal'));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            (e.target as HTMLElement).classList.add('in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+    items.forEach((el) => io.observe(el));
+  }
+</script>
