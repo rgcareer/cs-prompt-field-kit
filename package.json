@@ -14,9 +14,26 @@
     "prebuild": "node scripts/check-cards.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test scripts/check-cards.test.mjs"
   },
   "dependencies": {
     "astro": "^7.0.5"
+  },
+  "keywords": [
+    "prompts",
+    "prompt-library",
+    "customer-success",
+    "onboarding",
+    "astro",
+    "enablement"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rgcareer/cs-prompt-field-kit.git"
+  },
+  "homepage": "https://cs-prompt-field-kit.smartbusinessaillc.workers.dev",
+  "bugs": {
+    "url": "https://github.com/rgcareer/cs-prompt-field-kit/issues"
   }
 }

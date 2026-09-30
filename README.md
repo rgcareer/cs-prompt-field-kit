@@ -7,6 +7,11 @@ teammate.
 
 Built as a static Astro site. No account, no tracking, no backend.
 
+[**Live site**](https://cs-prompt-field-kit.smartbusinessaillc.workers.dev) ·
+[**case study**](https://getsmartai.ai/work/cs-prompt-field-kit)
+
+![The field kit's card index, filterable by lifecycle stage](docs/evidence/sc-01-index-desktop.png)
+
 ## What makes a card
 
 Most prompt libraries hand you a template and wish you luck. Every card here
@@ -23,7 +28,9 @@ carries five parts, and the build fails if any one of them is missing:
 
 The five-part contract is enforced twice: as required fields in the Astro content
 schema (`src/content.config.ts`), and again at the file level by
-`scripts/check-cards.mjs`, which runs automatically before every build.
+`scripts/check-cards.mjs`, which runs automatically before every build. The checker
+itself is tested (`npm test` — [scripts/check-cards.test.mjs](scripts/check-cards.test.mjs)):
+a gate nobody tests is a gate you can't trust.
 
 ## How the library is organised
 
@@ -40,6 +47,7 @@ Requires Node 22.12 or newer.
 npm install
 npm run dev       # local dev server
 npm run check     # verify every card has all five elements
+npm test          # test the checker itself (node:test, no extra deps)
 npm run build     # production build to ./dist (runs the card check first)
 npm run preview   # preview the production build
 ```
@@ -66,4 +74,4 @@ A Get Smart AI publication. Authored by Ryan.
 
 ## License
 
-MIT. Use the prompts, adapt the cards, roll them out.
+MIT — see [LICENSE](LICENSE). Use the prompts, adapt the cards, roll them out.

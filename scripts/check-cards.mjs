@@ -16,10 +16,11 @@
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const CARDS_DIR = join(__dirname, '..', 'src', 'content', 'cards');
+// An explicit directory argument (used by the checker's own tests) overrides the default.
+const CARDS_DIR = process.argv[2] ? resolve(process.argv[2]) : join(__dirname, '..', 'src', 'content', 'cards');
 
 const MIN_CARDS = 16;
 const MAX_CARDS = 20;
